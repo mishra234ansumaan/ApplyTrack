@@ -26,7 +26,7 @@ export const ApplicationProvider = ({ children }) => {
       }
 
       const response = await fetch(
-        "https://applytrack-backend.vercel.app/api/v1/applications",
+        "https://applytrack-backend-04fn.onrender.com/api/v1/applications",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -72,7 +72,7 @@ export const ApplicationProvider = ({ children }) => {
   const loadApplications = async () => {
     try {
       const response = await fetch(
-        "https://applytrack-backend.vercel.app/api/v1/applications",
+        "https://applytrack-backend-04fn.onrender.com/api/v1/applications",
         {
           headers: {
             Authorization: `Bearer ${token}`

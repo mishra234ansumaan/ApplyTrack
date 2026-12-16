@@ -17,7 +17,7 @@ function ProfilePanel({ isOpen, onClose }) {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "https://applytrack-backend.vercel.app/api/v1/users/profile",
+          "https://applytrack-backend-04fn.onrender.com/api/v1/users/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`
