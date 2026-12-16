@@ -10,18 +10,14 @@ const registerUser=async(req,res)=>{
             "message":"All fields must be filled"
         });
     };
-    const duplicate=await User.findOne({
-        $or:[
-            {"username":username},
-            {"email":email}
-        ]
+    const duplicate = await User.findOne({ email });
+
+    if (duplicate) {
+    return res.status(409).json({
+        success: false,
+        message: "Email already exists"
     });
-    if (duplicate){
-        return res.status(409).json({
-            "success":false,
-            "message":"Username or email already exists"
-        });
-    };
+    }
     const hashedPassword= await bcrypt.hash(password,10);
     const user=await User.create({
         username,
