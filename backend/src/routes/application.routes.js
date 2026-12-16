@@ -1,0 +1,10 @@
+import { verifyJWT } from "../middleware/auth.middleware.js";
+import {Router} from "express";
+import { createApplication,getApplications,updateApplications,deleteApplication,getDashboardStats} from "../controllers/application.controller.js";
+const router=Router();
+router.post("/",verifyJWT,createApplication);
+router.get("/",verifyJWT,getApplications);
+router.put("/:id",verifyJWT,updateApplications);
+router.delete("/:id",verifyJWT,deleteApplication);
+router.get("/stats", verifyJWT, getDashboardStats);
+export default router;

@@ -1,0 +1,39 @@
+import mongoose from "mongoose";
+const applicationSchema=new mongoose.Schema({
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true
+    },
+    job_title:{
+        type:String,
+        required:true
+    },
+    company_name:{
+        type:String,
+        required:true
+    },
+    location:{
+        type:String,
+        required:true
+    },
+    application_status:{
+        type:String,
+        enum:['applied','assessment','interview','selected','rejected'],
+        default:'applied',
+        lowercase:true,
+        required:true
+    },
+    application_date:{
+        type:Date,
+        required:true,
+    },
+    job_description:{
+        type:String,
+        required:true
+    },
+    job_posting_link:{
+        type:String
+    }
+},{timestamps:true});
+export const Application= mongoose.model("Application",applicationSchema);

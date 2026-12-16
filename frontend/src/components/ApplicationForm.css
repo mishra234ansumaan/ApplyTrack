@@ -1,0 +1,162 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #172b4d66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.application-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  color: #26364d;
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.modal-header p {
+  color: #929baa;
+  font-size: 12px;
+  margin: 0;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: #687386;
+  padding: 4px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+
+.application-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.application-field.full-width {
+  grid-column: span 2;
+}
+
+.application-field label {
+  color: #526176;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.application-field input,
+.application-field select,
+.application-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e5e9ef;
+  border-radius: 6px;
+  outline: none;
+  color: #26364d;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.application-field input:focus,
+.application-field select:focus,
+.application-field textarea:focus {
+  border-color: #3159a5;
+}
+
+.application-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.application-field input::placeholder,
+.application-field textarea::placeholder {
+  color: #a0a8b5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f3;
+}
+
+.cancel-button,
+.save-button {
+  padding: 11px 17px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cancel-button {
+  background: #ffffff;
+  border: 1px solid #e5e9ef;
+  color: #687386;
+}
+
+.save-button {
+  background: #3159a5;
+  border: 1px solid #3159a5;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .application-modal {
+    padding: 21px 17px;
+    max-height: calc(100vh - 24px);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .application-field.full-width {
+    grid-column: span 1;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .save-button {
+    width: 100%;
+    min-height: 43px;
+  }
+}
