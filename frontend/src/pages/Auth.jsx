@@ -25,7 +25,7 @@ function Auth({ mode }) {
     e.preventDefault();
     try{
       const url=isLogin?
-      "http://localhost:5000/api/v1/users/login": "http://localhost:5000/api/v1/users/register";
+      "https://applytrack-backend.vercel.app/api/v1/users/login": "https://applytrack-backend.vercel.app/api/v1/users/register";
     const response=await fetch(url,
     {
       method:"POST",

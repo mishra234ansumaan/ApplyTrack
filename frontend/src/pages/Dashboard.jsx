@@ -43,7 +43,7 @@ function Dashboard() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/v1/users/profile",
+          "https://applytrack-backend.vercel.app/api/v1/users/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`

@@ -60,7 +60,7 @@ function Applications() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/v1/users/profile",
+          "https://applytrack-backend.vercel.app/api/v1/users/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -141,7 +141,7 @@ function Applications() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/v1/applications/${selectedApplication.id}`,
+          `https://applytrack-backend.vercel.app/api/v1/applications/${selectedApplication.id}`,
           {
             method: "PUT",
 
@@ -182,7 +182,7 @@ function Applications() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/v1/applications",
+          "https://applytrack-backend.vercel.app/api/v1/applications",
           {
             method: "POST",
 
@@ -260,7 +260,7 @@ function Applications() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          `http://localhost:5000/api/v1/applications/${id}`,
+          `https://applytrack-backend.vercel.app/api/v1/applications/${id}`,
           {
             method: "DELETE",
 
